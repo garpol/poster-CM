@@ -1,0 +1,333 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+
+% ============================================================================
+% DUNE Collaboration Meeting Poster (27 Jan 2027) — A0 Portrait (841 x 1189 mm)
+% Version: v0.1 (Overleaf-ready & locally compilable with standard packages)
+% Topic: Millikelvin-Precision Cryogenic Thermometry with Coated FBGs (NIM-A)
+% Co-authors: V. García, S. Benítez, et al. (IFIC, CSIC-Universitat de València)
+% ============================================================================
+
+\usepackage[paperwidth=841mm, paperheight=1189mm, margin=0mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ----------------------------------------------------------------------------
+% Color palette (harmonized with paper figures)
+% ----------------------------------------------------------------------------
+\definecolor{duneNavy}{HTML}{16324F}
+\definecolor{duneBlue}{HTML}{2B5B84}
+\definecolor{duneCrimson}{HTML}{B83227}
+\definecolor{duneTeal}{HTML}{1F7A8C}
+\definecolor{pageBg}{HTML}{F3F6FA}
+\definecolor{cardBg}{HTML}{FFFFFF}
+\definecolor{cardBorder}{HTML}{D3DDE8}
+\definecolor{softBlue}{HTML}{EBF2F8}
+\definecolor{headerMuted}{HTML}{D5E3F0}
+\definecolor{textDark}{HTML}{1E293B}
+\definecolor{textMuted}{HTML}{52657A}
+
+% ----------------------------------------------------------------------------
+% Helper macros for clean card editing
+% ----------------------------------------------------------------------------
+% \postercard{x1}{y1}{x2}{y2}{accentColor}{sectionTitle}
+\newcommand{\postercard}[6]{%
+  % Soft shadow
+  \fill[duneNavy, opacity=0.05, rounded corners=5mm]
+    ($(#1,#2)+(1.5,2.0)$) rectangle ($(#3,#4)+(1.5,2.0)$);
+  % Main white card
+  \fill[cardBg, rounded corners=5mm] (#1,#2) rectangle (#3,#4);
+  \draw[cardBorder, line width=0.5mm, rounded corners=5mm] (#1,#2) rectangle (#3,#4);
+  % Top colored bar (clipped to top corners via simple overlaid strip)
+  \fill[#5] ($(#1,#2)+(0,18.5)$) rectangle ($(#3,#2)+(0,19.8)$);
+  % Title pill accent dot + section title
+  \fill[#5, rounded corners=1.2mm] ($(#1,#2)+(14,5.5)$) rectangle ($(#1,#2)+(19,14.5)$);
+  \node[anchor=west, inner sep=0pt, text=duneNavy] at ($(#1,#2)+(23,10.0)$) {%
+    \fontsize{25}{28}\selectfont\bfseries #6%
+  };
+}
+
+% Compact bullet list styling
+\newlist{posteritems}{itemize}{1}
+\setlist[posteritems]{%
+  leftmargin=10mm,
+  labelsep=4mm,
+  itemsep=3.2mm,
+  topsep=0pt,
+  parsep=0pt,
+  label={\textcolor{duneCrimson}{\rule[0.35ex]{2.6mm}{2.6mm}}}
+}
+
+% KPI card macro: \kpicard{x1}{x2}{accentColor}{bigValue}{label}{sublabel}
+\newcommand{\kpicard}[6]{%
+  \fill[duneNavy, opacity=0.06, rounded corners=4mm]
+    ($(#1,191)+(1.2,1.6)$) rectangle ($(#2,281)+(1.2,1.6)$);
+  \fill[cardBg, rounded corners=4mm] (#1,191) rectangle (#2,281);
+  \draw[cardBorder, line width=0.5mm, rounded corners=4mm] (#1,191) rectangle (#2,281);
+  \fill[#3, rounded corners=1.5mm] ($(#1,191)+(16,0)$) rectangle ($(#2,191)+(-16,4.5)$);
+  \node[anchor=center, align=center, inner sep=0pt] at ($0.5*(#1,236)+0.5*(#2,236)$) {%
+    {\color{#3}\fontsize{46}{50}\selectfont\bfseries #4}\\[4mm]
+    {\color{textDark}\fontsize{20.5}{24}\selectfont\bfseries #5}\\[2.2mm]
+    {\color{textMuted}\fontsize{16.5}{20}\selectfont #6}%
+  };
+}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1mm, y=-1mm]
+  % Exact A0 canvas bounding box and background
+  \useasboundingbox (0,0) rectangle (841,1189);
+  \fill[pageBg] (0,0) rectangle (841,1189);
+
+  % ==========================================================================
+  % HEADER BANNER (y = 0 .. 173 mm)
+  % ==========================================================================
+  \fill[duneNavy] (0,0) rectangle (841,168);
+  % Subtle geometric accent overlay on right side
+  \fill[duneBlue, opacity=0.22] (640,0) -- (841,0) -- (841,168) -- (590,168) -- cycle;
+  \fill[duneTeal, opacity=0.14] (730,0) -- (841,0) -- (841,168) -- (690,168) -- cycle;
+  % Bottom crimson accent bar
+  \fill[duneCrimson] (0,168) rectangle (841,173);
+
+  % Left Logo Placeholder (DUNE) — Replace with \includegraphics when ready
+  \fill[white, opacity=0.10, rounded corners=4mm] (28,34) rectangle (128,134);
+  \draw[headerMuted, opacity=0.75, line width=0.6mm, dashed, rounded corners=4mm] (28,34) rectangle (128,134);
+  \node[align=center, text=headerMuted] at (78,84) {%
+    \fontsize{20}{24}\selectfont\bfseries DUNE\\[2mm]
+    \fontsize{14}{17}\selectfont LOGO%
+    % Replace this node content with:
+    % \includegraphics[width=90mm,height=90mm,keepaspectratio]{figures/dune_logo.png}
+  };
+
+  % Right Logo Placeholder (IFIC) — Replace with \includegraphics when ready
+  \fill[white, opacity=0.10, rounded corners=4mm] (713,34) rectangle (813,134);
+  \draw[headerMuted, opacity=0.75, line width=0.6mm, dashed, rounded corners=4mm] (713,34) rectangle (813,134);
+  \node[align=center, text=headerMuted] at (763,84) {%
+    \fontsize{20}{24}\selectfont\bfseries IFIC\\[2mm]
+    \fontsize{14}{17}\selectfont CSIC--UV%
+    % Replace this node content with:
+    % \includegraphics[width=90mm,height=90mm,keepaspectratio]{figures/ific_logo.png}
+  };
+
+  % Title, Authors & Affiliation (centered between logos: x = 142 .. 699 mm)
+  \node[align=center, text=white, inner sep=0pt] at (420.5,84) {%
+    \begin{minipage}{552mm}
+      \centering
+      {\fontsize{46}{54}\selectfont\bfseries
+        Millikelvin-Precision Cryogenic Thermometry\\
+        with Coated Fiber Bragg Gratings for DUNE\par}
+      \vspace{8mm}
+      {\fontsize{24}{29}\selectfont
+        \textbf{V.~Garc\'ia}, \textbf{S.~Ben\'itez}, J.~\'Alvarez, J.~Cap\'o, A.~Cervera, J.~Soto-Ot\'on, S.~Teruel, N.~Yahlali\par}
+      \vspace{4.5mm}
+      {\color{headerMuted}\fontsize{20}{24}\selectfont\itshape
+        Instituto de F\'isica Corpuscular (IFIC), CSIC--Universitat de Val\`encia
+        \enspace$\cdot$\enspace DUNE Collaboration Meeting \enspace$\cdot$\enspace January 2027\par}
+    \end{minipage}%
+  };
+
+  % ==========================================================================
+  % KPI HIGHLIGHT STRIP (y = 191 .. 281 mm; 4 cards x 185 mm, 15 mm gap)
+  % ==========================================================================
+  \kpicard{28}{213}{duneCrimson}{20.6~pm/K}{Peak Sensitivity}{Thick PEEK coating (434~$\mu\mathrm{m}$)}
+  \kpicard{228}{413}{duneBlue}{\textless\,3\%}{Repeatability}{Across 3 independent thermal cycles}
+  \kpicard{428}{613}{duneTeal}{1.4~mK}{Intrinsic Resolution}{Pol.\ averaging + 1~s moving filter}
+  \kpicard{628}{813}{duneNavy}{3.1~mK RMS}{RTD Tracking}{Meets DUNE \textless\,5~mK specification}
+
+  % ==========================================================================
+  % LEFT COLUMN (x = 28 .. 408 mm, width = 380 mm, text width = 348 mm)
+  % ==========================================================================
+
+  % --- CARD L1: Motivation & Cryogenic Setup (y = 300 .. 522 mm) ---
+  \postercard{28}{300}{408}{522}{duneNavy}{1. Motivation \& Cryogenic Setup}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (44,328) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{25.5}\selectfont
+      \begin{posteritems}
+        \item \textbf{DUNE FD-VD requirement:} vertical LAr temperature profiling with \textbf{$<\!5$~mK precision} to validate CFD models, including high-voltage (HV) regions where electrical RTDs are restricted.
+        \item \textbf{Why coated FBGs:} electrically insulating, EMI-immune, and multiplexable. Polymer coatings overcome bare silica's low cryogenic sensitivity ($<\!1.5$~pm/K below 90~K).
+        \item \textbf{Dataset:} \textbf{7 fibers (17 sensors, 3 cycles)} calibrated in pressurized $\mathrm{LN}_2$ (77--93~K) against sub-mK platinum RTDs \mbox{(cladding $d = 125~\mu\mathrm{m}$)}.
+      \end{posteritems}
+    \end{minipage}%
+  };
+  % Compact coating table (bottom-left of Card L1: x = 44 .. 268 mm)
+  \node[anchor=west, inner sep=0pt, text=textDark] at (44,469) {%
+    \begin{minipage}{224mm}
+      \fontsize{17.5}{21.5}\selectfont
+      \renewcommand{\arraystretch}{1.35}
+      \setlength{\tabcolsep}{3.5mm}
+      \begin{tabular}{@{}l c c@{}}
+        \toprule
+        \textbf{Coating family} & \textbf{OD ($\mu\mathrm{m}$)} & \textbf{$S$ (pm/K)} \\
+        \midrule
+        Thick PEEK (3 fibers)     & 390--434 & \textbf{18.2--20.6} \\
+        Ormocer (1 fiber)         & 195      & 7.1--7.3 \\
+        Ormocer-T (1 fiber)       & 157      & 4.7--4.8 \\
+        PI / thin-PEEK (2 fibers) & 154--155 & 3.1--3.6 \\
+        \bottomrule
+      \end{tabular}
+    \end{minipage}%
+  };
+  % Pending Photo Placeholder (bottom-right of Card L1: x = 278 .. 392 mm, y = 426 .. 512 mm)
+  \fill[softBlue, rounded corners=3mm] (278,426) rectangle (392,512);
+  \draw[duneBlue, dashed, line width=0.6mm, rounded corners=3mm] (278,426) rectangle (392,512);
+  \node[align=center, inner sep=0pt] at (335,469) {%
+    \begin{minipage}{106mm}
+      \centering
+      {\color{duneBlue}\fontsize{16}{20}\selectfont\bfseries PENDING PHOTO\par}
+      \vspace{3.5mm}
+      {\color{textMuted}\fontsize{14}{17.5}\selectfont\itshape Pressurized $\mathrm{LN}_2$\\cryostat setup\par}
+      \vspace{3.5mm}
+      {\color{textMuted}\fontsize{11.5}{14}\selectfont (drop \texttt{figures/cryostat\_setup.jpg})\par}
+    \end{minipage}%
+    % Replace this node content with:
+    % \includegraphics[width=110mm,height=82mm,keepaspectratio]{figures/cryostat_setup.jpg}
+  };
+
+  % --- CARD L2: Calibration Method (y = 540 .. 855 mm) ---
+  \postercard{28}{540}{408}{855}{duneBlue}{2. Calibration Method (77--93 K)}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (44,568) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{26}\selectfont
+      \begin{posteritems}
+        \item Pressure-regulated $\mathrm{LN}_2$ bath establishes stable saturation plateaus (\textbf{P1--P7}) across 77--93~K, simultaneously read by reference RTDs and FBG interrogator.
+        \item Linear fit of plateau averages ($\bar{\lambda}_B$ vs.\ $\bar{T}_{\mathrm{RTD}}$) yields sensitivity $S$ with \textbf{$R^2 > 0.999$} for all stabilized sensors.
+      \end{posteritems}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at (218,728) {%
+    \includegraphics[width=342mm,height=205mm,keepaspectratio]{figures/fig0_calibration_workflow.pdf}%
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (218,846) {%
+    \begin{minipage}{346mm}
+      \centering\fontsize{16.5}{20}\selectfont\itshape
+      Example calibration run (PEEK-4 Sensor 1): synchronized plateaus P1--P7 (top) and linear sensitivity fit (bottom).
+    \end{minipage}%
+  };
+
+  % --- CARD L3: Thermal Cycle Repeatability (y = 873 .. 1105 mm) ---
+  \postercard{28}{873}{408}{1105}{duneTeal}{3. Thermal Cycle Repeatability}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (44,901) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{26}\selectfont
+      \begin{posteritems}
+        \item Three independent cooldown--warmup cycles per fiber confirm robust cryogenic stability with no coating delamination or drift.
+        \item Cycle-to-cycle sensitivity variation stays \textbf{below 3\%} for all stabilized sensors across repeated immersions.
+      \end{posteritems}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at (218,1018) {%
+    \includegraphics[width=346mm,height=130mm,keepaspectratio]{figures/fig2_peek4_and_peek2_repeatability.pdf}%
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (218,1096) {%
+    \begin{minipage}{346mm}
+      \centering\fontsize{16.5}{20}\selectfont\itshape
+      Sensitivity across three thermal cycles for thick-PEEK fibers: PEEK-4 (left) and PEEK-2 (right).
+    \end{minipage}%
+  };
+
+  % ==========================================================================
+  % RIGHT COLUMN (x = 433 .. 813 mm, width = 380 mm, text width = 348 mm)
+  % ==========================================================================
+
+  % --- CARD R1: Coating Sensitivity Enhancement (y = 300 .. 568 mm) ---
+  \postercard{433}{300}{813}{568}{duneCrimson}{4. Coating Sensitivity Enhancement}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (449,328) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{26}\selectfont
+      \begin{posteritems}
+        \item Sensitivity rises monotonically with the coating-to-silica cross-section area ratio $\beta = (D^2 - d^2)/d^2$ \mbox{($d = 125~\mu\mathrm{m}$)}.
+        \item Thick PEEK coatings (390--434~$\mu\mathrm{m}$) achieve \textbf{18.2--20.6~pm/K} --- over \textbf{13$\times$ bare silica} ($<\!1.5$~pm/K).
+      \end{posteritems}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at (623,463) {%
+    \includegraphics[width=340mm,height=175mm,keepaspectratio]{figures/fig_sensitivity_vs_area_ratio.pdf}%
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (623,559) {%
+    \begin{minipage}{346mm}
+      \centering\fontsize{16.5}{20}\selectfont\itshape
+      Measured cryogenic sensitivity $S$ vs.\ area ratio $\beta$ for all 7 fibers, compared with bare silica.
+    \end{minipage}%
+  };
+
+  % --- CARD R2: Signal Filtering & Noise Floor (y = 586 .. 855 mm) ---
+  \postercard{433}{586}{813}{855}{duneBlue}{5. Signal Filtering \& Noise Floor}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (449,614) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{26}\selectfont
+      \begin{posteritems}
+        \item Averaging orthogonal polarizations (P and S) cancels birefringence-induced wavelength splitting during thermal cycling.
+        \item A 1~s moving-average filter cuts raw 125~Hz noise from \textbf{10.8~mK} to \textbf{1.8~mK} (\textbf{1.4~mK} intrinsic resolution).
+      \end{posteritems}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at (623,748) {%
+    \includegraphics[width=340mm,height=178mm,keepaspectratio]{figures/fig_noise_reduction_benchmark.pdf}%
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (623,846) {%
+    \begin{minipage}{346mm}
+      \centering\fontsize{16.5}{20}\selectfont\itshape
+      Benchmark plateau (PEEK-4 Sensor 1, $T \approx 83.5$~K): raw 125~Hz vs.\ 1~s filtered FBG and reference RTD.
+    \end{minipage}%
+  };
+
+  % --- CARD R3: Tracking Precision vs. DUNE Spec (y = 873 .. 1105 mm) ---
+  \postercard{433}{873}{813}{1105}{duneNavy}{6. Tracking Precision vs.\ DUNE Spec}
+  \node[anchor=north west, inner sep=0pt, text=textDark] at (449,901) {%
+    \begin{minipage}{348mm}
+      \fontsize{20.5}{26}\selectfont
+      \begin{posteritems}
+        \item Across stable plateaus, thick PEEK tracks the reference RTD within \textbf{3.1~mK RMS} (mean), vs.\ \textbf{8.5~mK} for thin-coated PEEK-3.
+        \item Thick PEEK fulfills the DUNE FD-VD \textbf{$<\!5$~mK} precision requirement for cryogenic temperature monitoring.
+      \end{posteritems}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at (623,1018) {%
+    \includegraphics[width=340mm,height=144mm,keepaspectratio]{figures/peek4_vs_peek3_rms_histogram_overlaid.pdf}%
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (623,1096) {%
+    \begin{minipage}{346mm}
+      \centering\fontsize{16.5}{20}\selectfont\itshape
+      Point-to-point tracking residual RMS distribution: thick PEEK-4 (390~$\mu\mathrm{m}$) vs.\ thin-coated PEEK-3 (155~$\mu\mathrm{m}$).
+    \end{minipage}%
+  };
+
+  % ==========================================================================
+  % BOTTOM CONCLUSIONS & FOOTER BAR (y = 1122 .. 1174 mm)
+  % ==========================================================================
+  \fill[duneNavy, rounded corners=4mm] (28,1122) rectangle (813,1174);
+  \fill[duneCrimson, rounded corners=1.2mm] (44,1132) rectangle (49,1164);
+
+  \node[anchor=west, inner sep=0pt, text=white] at (58,1148) {%
+    \begin{minipage}{540mm}
+      {\fontsize{21}{26}\selectfont\bfseries
+        Take-home message:\enspace
+        \mdseries Thick PEEK-coated FBGs provide HV-safe, repeatable ($<\!3\%$), millikelvin-precision thermometry (\textbf{3.1~mK RMS}) ready for DUNE FD-VD.\par}
+      \vspace{2.5mm}
+      {\color{headerMuted}\fontsize{16}{20}\selectfont
+        Reference: V.~Garc\'ia et al., \textit{``Millikelvin-Precision Thermometry with Coated Fiber Bragg Gratings for Cryogenic Environments''}, submitted to NIM-A (2026).}
+    \end{minipage}%
+  };
+
+  \node[anchor=east, align=right, inner sep=0pt, text=headerMuted] at (796,1148) {%
+    {\color{white}\fontsize{18}{22}\selectfont\bfseries Contact}\\[1.5mm]
+    {\fontsize{16.5}{20}\selectfont victoriagarciapol@gmail.com}\\[1mm]
+    {\fontsize{15}{18}\selectfont IFIC $\cdot$ Valencia, Spain}%
+  };
+
+\end{tikzpicture}
+\end{document}

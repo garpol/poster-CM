@@ -15,8 +15,10 @@ poster-CM/
 │   ├── fig2_peek4_and_peek2_repeatability.pdf
 │   ├── fig_noise_reduction_benchmark.pdf
 │   ├── peek4_vs_peek3_rms_histogram_overlaid.pdf
-│   ├── setup.jpeg       # Foto del criostato presurizado de LN2 (en uso en tarjeta 1)
-│   └── exp_setup.png    # Esquema técnico alternativo del setup (disponible en figures/)
+│   ├── setup.jpeg                # Foto del criostato presurizado de LN2 (en uso en tarjeta 1)
+│   ├── exp_setup.png             # Esquema técnico alternativo del setup (disponible en figures/)
+│   ├── dune_logo.png             # Logo oficial DUNE (cabecera izquierda)
+│   └── ific_csic_uv_so_banner.png # Banner institucional oficial CSIC-UV-IFIC-Severo Ochoa (cabecera)
 ├── .gitignore
 └── README.md
 ```
@@ -38,5 +40,5 @@ pdflatex -interaction=nonstopmode main.tex
 
 ## Logos y esquema alternativo
 
-- **Logos pendientes en cabecera:** guarda `dune_logo.png` e `ific_logo.png` (o `.pdf`) en `figures/` y descomenta las líneas `\includegraphics` en el bloque `HEADER BANNER` de `main.tex`.
+- **Logos en cabecera:** tanto el logo de **DUNE** (`figures/dune_logo.png`, izquierda) como el banner oficial **CSIC · Universitat de València · IFIC · Excelencia Severo Ochoa** (`figures/ific_csic_uv_so_banner.png`, derecha) ya están integrados en la franja superior blanca. *(Nota: antes de imprimir en A0 conviene sustituir `figures/dune_logo.png` por una versión vectorial PDF/EPS o PNG de alta resolución si está disponible.)*
 - **Esquema en lugar de foto del criostato:** en `CARD L1` de `main.tex`, cambia `figures/setup.jpeg` por `figures/exp_setup.png`.

@@ -93,46 +93,41 @@
   \fill[pageBg] (0,0) rectangle (841,1189);
 
   % ==========================================================================
-  % HEADER BANNER (y = 0 .. 173 mm)
+  % HEADER: TOP WHITE INSTITUTIONAL RIBBON (y = 0 .. 46 mm)
+  %       + DEEP NAVY TITLE BANNER (y = 46 .. 170 mm)
+  %       + CRIMSON ACCENT BAR (y = 170 .. 175 mm)
   % ==========================================================================
-  \fill[duneNavy] (0,0) rectangle (841,168);
+  \fill[white] (0,0) rectangle (841,46);
+
+  % Left Official DUNE Logo
+  \node[anchor=west, inner sep=0pt] at (28,23) {%
+    \includegraphics[height=36mm,keepaspectratio]{figures/dune_logo.png}%
+  };
+
+  % Right Official Institutional Banner (CSIC - UV - IFIC - Severo Ochoa)
+  \node[anchor=east, inner sep=0pt] at (813,23) {%
+    \includegraphics[width=460mm,height=37mm,keepaspectratio]{figures/ific_csic_uv_so_banner.png}%
+  };
+
+  % Deep Navy Title Banner
+  \fill[duneNavy] (0,46) rectangle (841,170);
   % Subtle geometric accent overlay on right side
-  \fill[duneBlue, opacity=0.22] (640,0) -- (841,0) -- (841,168) -- (590,168) -- cycle;
-  \fill[duneTeal, opacity=0.14] (730,0) -- (841,0) -- (841,168) -- (690,168) -- cycle;
+  \fill[duneBlue, opacity=0.22] (640,46) -- (841,46) -- (841,170) -- (590,170) -- cycle;
+  \fill[duneTeal, opacity=0.14] (730,46) -- (841,46) -- (841,170) -- (690,170) -- cycle;
   % Bottom crimson accent bar
-  \fill[duneCrimson] (0,168) rectangle (841,173);
+  \fill[duneCrimson] (0,170) rectangle (841,175);
 
-  % Left Logo Placeholder (DUNE) — Replace with \includegraphics when ready
-  \fill[white, opacity=0.10, rounded corners=4mm] (28,34) rectangle (128,134);
-  \draw[headerMuted, opacity=0.75, line width=0.6mm, dashed, rounded corners=4mm] (28,34) rectangle (128,134);
-  \node[align=center, text=headerMuted] at (78,84) {%
-    \fontsize{20}{24}\selectfont\bfseries DUNE\\[2mm]
-    \fontsize{14}{17}\selectfont LOGO%
-    % Replace this node content with:
-    % \includegraphics[width=90mm,height=90mm,keepaspectratio]{figures/dune_logo.png}
-  };
-
-  % Right Logo Placeholder (IFIC) — Replace with \includegraphics when ready
-  \fill[white, opacity=0.10, rounded corners=4mm] (713,34) rectangle (813,134);
-  \draw[headerMuted, opacity=0.75, line width=0.6mm, dashed, rounded corners=4mm] (713,34) rectangle (813,134);
-  \node[align=center, text=headerMuted] at (763,84) {%
-    \fontsize{20}{24}\selectfont\bfseries IFIC\\[2mm]
-    \fontsize{14}{17}\selectfont CSIC--UV%
-    % Replace this node content with:
-    % \includegraphics[width=90mm,height=90mm,keepaspectratio]{figures/ific_logo.png}
-  };
-
-  % Title, Authors & Affiliation (centered between logos: x = 142 .. 699 mm)
-  \node[align=center, text=white, inner sep=0pt] at (420.5,84) {%
-    \begin{minipage}{552mm}
+  % Title, Authors & Affiliation (full width across navy banner)
+  \node[align=center, text=white, inner sep=0pt] at (420.5,108) {%
+    \begin{minipage}{760mm}
       \centering
       {\fontsize{46}{54}\selectfont\bfseries
         Millikelvin-Precision Cryogenic Thermometry\\
         with Coated Fiber Bragg Gratings for DUNE\par}
-      \vspace{8mm}
+      \vspace{7mm}
       {\fontsize{24}{29}\selectfont
         \textbf{V.~Garc\'ia}, \textbf{S.~Ben\'itez}, J.~\'Alvarez, J.~Cap\'o, A.~Cervera, J.~Soto-Ot\'on, S.~Teruel, N.~Yahlali\par}
-      \vspace{4.5mm}
+      \vspace{4mm}
       {\color{headerMuted}\fontsize{20}{24}\selectfont\itshape
         Instituto de F\'isica Corpuscular (IFIC), CSIC--Universitat de Val\`encia
         \enspace$\cdot$\enspace DUNE Collaboration Meeting \enspace$\cdot$\enspace January 2027\par}

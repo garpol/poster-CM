@@ -3,9 +3,8 @@
 
 % ============================================================================
 % DUNE Collaboration Meeting Poster (27 Jan 2027) — A0 Portrait (841 x 1189 mm)
-% Version: v2.0 — "DUNE Editorial Asymmetric"
-% Palette: Official DUNE logo colors (Navy #0D253F, Sky #5C9AD2, Orange #EC7024)
-% Topic: Millikelvin-Precision Cryogenic Thermometry with Coated FBGs (NIM-A)
+% Version: v3.0 — "Luminous DUNE Editorial"
+% Bright, high-contrast typography + official DUNE palette + custom FBG diagram
 % Co-authors: V. García, S. Benítez, et al. (IFIC, CSIC-Universitat de València)
 % ============================================================================
 
@@ -18,7 +17,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning, calc}
+\usetikzlibrary{positioning, calc, arrows.meta}
 \usepackage{booktabs}
 \usepackage{enumitem}
 
@@ -27,7 +26,7 @@
 \setlength{\parskip}{0pt}
 
 % ----------------------------------------------------------------------------
-% Official DUNE Color Palette
+% Official DUNE Palette (luminous, high-contrast editorial balance)
 % ----------------------------------------------------------------------------
 \definecolor{duneNavy}{HTML}{0D253F}
 \definecolor{duneBlue}{HTML}{245B8D}
@@ -35,36 +34,37 @@
 \definecolor{duneOrange}{HTML}{EC7024}
 \definecolor{duneAmber}{HTML}{F5A236}
 \definecolor{cryoTeal}{HTML}{1F7A8C}
-\definecolor{iceTint}{HTML}{EDF5FC}
-\definecolor{warmTint}{HTML}{FFF6EE}
+\definecolor{headerWash}{HTML}{F6F9FD}
+\definecolor{iceTint}{HTML}{F0F6FC}
+\definecolor{warmTint}{HTML}{FFF8F2}
 \definecolor{warmRow}{HTML}{FFEBD9}
-\definecolor{inkDark}{HTML}{152436}
-\definecolor{inkMuted}{HTML}{4E6278}
-\definecolor{ruleLight}{HTML}{D4E1EE}
+\definecolor{footerBg}{HTML}{F4F8FC}
+\definecolor{inkDark}{HTML}{142334}
+\definecolor{inkMuted}{HTML}{4A6078}
+\definecolor{ruleLight}{HTML}{D0DFEE}
 
 % ----------------------------------------------------------------------------
-% Editorial helpers
+% Editorial section heading helper
 % ----------------------------------------------------------------------------
-% Open section header: \editorialhead{x1}{y}{x2}{numColor}{num}{title}
 \newcommand{\editorialhead}[6]{%
   \node[anchor=base west, inner sep=0pt, text=#4] at (#1,#2) {%
-    \fontsize{32}{32}\selectfont\bfseries #5%
+    \fontsize{36}{36}\selectfont\bfseries #5%
   };
-  \node[anchor=base west, inner sep=0pt, text=duneNavy] at ($(#1,#2)+(17,0)$) {%
-    \fontsize{25}{26}\selectfont\bfseries #6%
+  \node[anchor=base west, inner sep=0pt, text=duneNavy] at ($(#1,#2)+(18.5,0)$) {%
+    \fontsize{27}{28}\selectfont\bfseries #6%
   };
-  \draw[#4, line width=1.1mm] (#1,#2+3.8) -- ($(#1,#2)+(34,3.8)$);
-  \draw[ruleLight, line width=0.45mm] ($(#1,#2)+(34,3.8)$) -- (#3,#2+3.8);
+  \draw[#4, line width=1.2mm] (#1,#2+4.2) -- ($(#1,#2)+(38,4.2)$);
+  \draw[ruleLight, line width=0.45mm] ($(#1,#2)+(38,4.2)$) -- (#3,#2+4.2);
 }
 
 \newlist{duneitems}{itemize}{1}
 \setlist[duneitems]{%
-  leftmargin=9mm,
-  labelsep=3.5mm,
-  itemsep=3.0mm,
+  leftmargin=9.5mm,
+  labelsep=3.8mm,
+  itemsep=3.2mm,
   topsep=0pt,
   parsep=0pt,
-  label={\textcolor{duneOrange}{\rule[0.32ex]{2.8mm}{2.8mm}}}
+  label={\textcolor{duneOrange}{\rule[0.32ex]{3.0mm}{3.0mm}}}
 }
 
 \begin{document}
@@ -75,266 +75,296 @@
   \fill[white] (0,0) rectangle (841,1189);
 
   % ==========================================================================
-  % TOP WHITE INSTITUTIONAL RIBBON (y = 0 .. 44 mm)
+  % TOP DUNE SIGNATURE STRIPE (y = 0 .. 5 mm)
   % ==========================================================================
-  \node[anchor=west, inner sep=0pt] at (28,22) {%
+  \fill[duneNavy]   (0,0)   rectangle (540,5);
+  \fill[duneSky]    (540,0) rectangle (710,5);
+  \fill[duneOrange] (710,0) rectangle (841,5);
+
+  % ==========================================================================
+  % LUMINOUS EDITORIAL HEADER (y = 5 .. 182 mm) — High Contrast on Soft White
+  % ==========================================================================
+  \fill[headerWash] (0,5) rectangle (841,182);
+
+  % Institutional logos row (y = 14 .. 48 mm)
+  \node[anchor=west, inner sep=0pt] at (28,31) {%
     \includegraphics[height=33mm,keepaspectratio]{figures/dune_logo.png}%
   };
-  \node[anchor=east, inner sep=0pt] at (813,22) {%
-    \includegraphics[width=455mm,height=33mm,keepaspectratio]{figures/ific_csic_uv_so_banner.png}%
+  \node[anchor=east, inner sep=0pt] at (813,31) {%
+    \includegraphics[width=445mm,height=33mm,keepaspectratio]{figures/ific_csic_uv_so_banner.png}%
   };
-  \draw[duneSky, line width=0.6mm] (0,44) -- (841,44);
+  \draw[ruleLight, line width=0.45mm] (28,53) -- (813,53);
 
-  % ==========================================================================
-  % HERO HEADER (y = 44 .. 190 mm) — Deep Navy + Fiber Bragg Grating Motif
-  % ==========================================================================
-  \fill[duneNavy] (0,44) rectangle (841,186);
+  % Crisp orange accent bar on left of title (editorial magazine style)
+  \fill[duneOrange, rounded corners=1mm] (28,66) rectangle (33.5,168);
 
-  % Subtle diagonal geometric depth on right side
-  \fill[duneBlue, opacity=0.22] (575,44) -- (841,44) -- (841,186) -- (515,186) -- cycle;
-
-  % Bespoke optical fiber + Bragg grating motif along the bottom edge
-  \draw[duneSky, opacity=0.20, line width=4.6mm] (0,174) -- (841,174);
-  \draw[duneSky, opacity=0.45, line width=1.1mm] (0,174) -- (841,174);
-  % Periodic Bragg grating refractive-index modulation lines
-  \foreach \gx in {260,267,...,470} {%
-    \draw[duneSky, opacity=0.38, line width=0.85mm] (\gx,167.5) -- (\gx,180.5);
-  }
-  % Subtle orange reflected optical pulse wave emerging from the grating
-  \draw[duneOrange, opacity=0.72, line width=1.1mm, smooth, domain=0:46, samples=80]
-    plot ({120 + \x*2.4}, {174 - 11*exp(-((\x-23)^2)/48)*sin(deg((\x-23)*0.55))^2});
-  \draw[duneAmber, opacity=0.55, line width=0.75mm, smooth, domain=0:56, samples=80]
-    plot ({500 + \x*1.5}, {174 - 8*exp(-((\x-28)^2)/75)});
-
-  % Split DUNE Orange / Amber bottom accent bar
-  \fill[duneOrange] (0,186) rectangle (615,190);
-  \fill[duneAmber] (615,186) rectangle (841,190);
-
-  % Left-aligned editorial title block
-  \node[anchor=west, inner sep=0pt, text=white] at (28,108) {%
-    \begin{minipage}{596mm}
-      {\color{duneAmber}\fontsize{16.5}{20}\selectfont\bfseries
+  % Expressive full-width two-tone title block (NO dark slab, NO giant orange box)
+  \node[anchor=west, inner sep=0pt] at (46,117) {%
+    \begin{minipage}{765mm}
+      {\color{duneBlue}\fontsize{17.5}{21}\selectfont\bfseries
         DUNE COLLABORATION MEETING \enspace$\cdot$\enspace JANUARY 2027 \enspace$\cdot$\enspace CRYOGENIC INSTRUMENTATION\par}
-      \vspace{5mm}
-      {\fontsize{48}{53}\selectfont\bfseries
+      \vspace{5.5mm}
+      {\color{duneNavy}\fontsize{55}{62}\selectfont\bfseries
         Millikelvin Cryogenic Thermometry\\
-        with Coated Fiber Bragg Gratings\par}
+        with \textcolor{duneOrange}{Coated Fiber Bragg Gratings} for DUNE\par}
       \vspace{6.5mm}
-      {\fontsize{22.5}{27}\selectfont
+      {\color{inkDark}\fontsize{24}{29}\selectfont
         \textbf{V.~Garc\'ia}, \textbf{S.~Ben\'itez}, J.~\'Alvarez, J.~Cap\'o, A.~Cervera, J.~Soto-Ot\'on, S.~Teruel, N.~Yahlali\par}
       \vspace{2.5mm}
-      {\color{ruleLight}\fontsize{18.5}{22}\selectfont\itshape
+      {\color{inkMuted}\fontsize{19.5}{23}\selectfont\itshape
         Instituto de F\'isica Corpuscular (IFIC), CSIC--Universitat de Val\`encia, Spain\par}
     \end{minipage}%
   };
 
-  % Right Hero Spotlight Badge (single bold centerpiece result!)
-  \fill[duneOrange, rounded corners=4mm] (644,58) rectangle (813,172);
-  \draw[duneAmber, opacity=0.65, line width=0.5mm, rounded corners=4mm] (644,58) rectangle (813,172);
-  \node[anchor=center, inner sep=0pt, text=white] at (728.5,115) {%
-    \begin{minipage}{155mm}
-      \centering
-      {\fontsize{54}{56}\selectfont\bfseries 3.1~mK\par}
-      \vspace{1.5mm}
-      {\fontsize{18}{21}\selectfont\bfseries TRACKING RMS\par}
-      \vspace{4.5mm}
-      \color{white}\rule{96mm}{0.45mm}\par
-      \vspace{4.5mm}
-      {\fontsize{16}{20}\selectfont\bfseries \textless\,5~mK DUNE FD-VD\\SPECIFICATION MET\par}
-    \end{minipage}%
-  };
+  % Clean bottom divider line under header
+  \draw[duneSky, line width=0.8mm] (0,182) -- (841,182);
 
   % ==========================================================================
-  % BAND 1 (y = 206 .. 422 mm) — 56% / 44% Asymmetric Split
-  %   Left: 01 Why Coated FBGs & Dataset + Highlighted Table
+  % BAND 1 (y = 198 .. 446 mm) — 54% / 46% Asymmetric Split
+  %   Left: 01 Why Coated FBGs + Bespoke Coated FBG Diagram + Table
   %   Right: Ice-tinted Pressurized LN2 Setup (Schematic + Photo side-by-side)
   % ==========================================================================
-  \editorialhead{28}{222}{466}{duneOrange}{01}{Why Coated FBGs \& Dataset}
+  \editorialhead{28}{216}{454}{duneOrange}{01}{Why Coated FBGs for DUNE FD-VD?}
 
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,236) {%
-    \begin{minipage}{438mm}
-      \fontsize{19.5}{25}\selectfont
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,230) {%
+    \begin{minipage}{426mm}
+      \fontsize{21}{26.5}\selectfont
       \begin{duneitems}
-        \item \textbf{DUNE FD-VD challenge:} vertical LAr profiling to \textbf{\textless\,5~mK} near high-voltage (HV) surfaces where electrical RTDs are restricted.
-        \item \textbf{Optical advantage:} insulating, EMI-immune, and multiplexable. Polymer coatings overcome bare silica's weak sensitivity (\textless\,1.5~pm/K below 90~K).
-        \item \textbf{Campaign:} \textbf{7 fibers (17 sensors, 3 cycles)} calibrated in pressurized $\mathrm{LN}_2$ (77--93~K) vs.\ sub-mK platinum RTDs \mbox{($d = 125~\mu\mathrm{m}$ cladding)}.
+        \item \textbf{HV-safe \textless\,5~mK profiling:} electrically insulating, EMI-immune, and multiplexable where electrical RTDs are restricted.
+        \item \textbf{Dataset:} \textbf{7 fibers (17 sensors, 3 cycles)} calibrated in pressurized $\mathrm{LN}_2$ (77--93~K) vs.\ sub-mK platinum RTDs.
       \end{duneitems}
     \end{minipage}%
   };
 
-  % Warm highlight strip behind the Thick PEEK row (drawn before tabular)
-  \fill[warmRow, rounded corners=1.5mm] (28,337.5) rectangle (466,356.0);
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,314) {%
-    \begin{minipage}{438mm}
-      \fontsize{19.5}{24}\selectfont
-      \renewcommand{\arraystretch}{1.60}
-      \begin{tabular*}{438mm}{@{\extracolsep{\fill}}l c c c@{}}
+  % --- BESPOKE VECTOR TIKZ ILLUSTRATION: Coated Fiber Bragg Grating ---
+  \fill[warmTint, rounded corners=3mm] (28,292) rectangle (454,347);
+  \draw[duneOrange, opacity=0.55, line width=0.5mm, rounded corners=3mm] (28,292) rectangle (454,347);
+
+  % Top mini-label inside diagram
+  \node[anchor=north west, inner sep=0pt, text=duneNavy] at (38,297) {%
+    \fontsize{13.5}{16}\selectfont\bfseries How a thick PEEK coating amplifies cryogenic sensitivity%
+  };
+
+  % Thick outer PEEK jacket (390-434 um) — generous height so labels breathe cleanly
+  \fill[duneOrange, opacity=0.20, rounded corners=2mm] (80,308) rectangle (266,339);
+  \draw[duneOrange, line width=0.65mm, rounded corners=2mm] (80,308) rectangle (266,339);
+
+  % Inner silica cladding (125 um)
+  \fill[duneSky, opacity=0.30] (44,317) rectangle (294,330);
+  \draw[duneBlue, line width=0.45mm] (44,317) rectangle (294,330);
+
+  % Optical fiber core
+  \draw[duneNavy, line width=1.1mm] (44,323.5) -- (294,323.5);
+
+  % Periodic Bragg Grating lines inside the core
+  \foreach \gx in {149,154,...,194} {%
+    \draw[duneNavy, line width=0.95mm] (\gx,318.5) -- (\gx,328.5);
+  }
+
+  % Incoming broadband light & reflected Bragg wavelength arrows (labels clear of cladding)
+  \draw[-{Latex[length=3.5mm,width=2.8mm]}, duneBlue, line width=0.9mm] (38,321) -- (76,321);
+  \draw[{Latex[length=3.5mm,width=2.8mm]}-, duneOrange, line width=0.9mm] (38,326.2) -- (76,326.2);
+  \node[anchor=south, inner sep=0pt, text=duneBlue] at (58,314.8) {\fontsize{10.5}{12}\selectfont\bfseries Light};
+  \node[anchor=north, inner sep=0pt, text=duneOrange] at (58,332.2) {\fontsize{10.5}{12}\selectfont\bfseries $\lambda_B(T)$};
+
+  % Cryogenic thermal contraction arrows pressing inward on PEEK jacket
+  \draw[-{Latex[length=2.8mm,width=2.3mm]}, duneOrange, line width=0.75mm] (115,301.2) -- (115,307.2);
+  \draw[-{Latex[length=2.8mm,width=2.3mm]}, duneOrange, line width=0.75mm] (231,301.2) -- (231,307.2);
+  \draw[-{Latex[length=2.8mm,width=2.3mm]}, duneOrange, line width=0.75mm] (115,345.4) -- (115,339.6);
+  \draw[-{Latex[length=2.8mm,width=2.3mm]}, duneOrange, line width=0.75mm] (231,345.4) -- (231,339.6);
+
+  % Dimension / material labels centered clearly inside PEEK bands
+  \node[anchor=center, inner sep=0pt, text=duneOrange] at (173,312.5) {\fontsize{10.8}{12}\selectfont\bfseries PEEK jacket (390--434~$\mu\mathrm{m}$)};
+  \node[anchor=center, inner sep=0pt, text=duneNavy]   at (173,334.5) {\fontsize{10.5}{12}\selectfont Silica cladding (125~$\mu\mathrm{m}$) + FBG};
+
+  % Right-side takeaway inside the diagram box
+  \draw[-{Latex[length=3.8mm,width=3mm]}, duneOrange, line width=1.1mm] (298,323.5) -- (316,323.5);
+  \node[anchor=west, inner sep=0pt] at (321,323.5) {%
+    \begin{minipage}{125mm}
+      {\color{duneNavy}\fontsize{13.5}{16.5}\selectfont\bfseries Thermal strain transfer\par}
+      \vspace{1.2mm}
+      {\color{duneOrange}\fontsize{19}{22}\selectfont\bfseries 18.2--20.6~pm/K\par}
+      {\color{inkMuted}\fontsize{12.5}{15}\selectfont \textgreater\,13$\times$ bare silica (\textless\,1.5~pm/K)\par}
+    \end{minipage}%
+  };
+
+  % --- CLEAN 4-ROW COATING TABLE (y = 358 .. 446 mm) ---
+  % Thick PEEK peach highlight placed exactly behind row 1
+  \fill[warmRow, rounded corners=1.5mm] (28,373.5) rectangle (454,386.0);
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,360) {%
+    \begin{minipage}{426mm}
+      \fontsize{19}{23.5}\selectfont
+      \renewcommand{\arraystretch}{1.52}
+      \begin{tabular*}{426mm}{@{\extracolsep{\fill}}l c c c@{}}
         \toprule
-        \textbf{Coating family} & \textbf{Fibers / Sensors} & \textbf{Outer $\varnothing$ ($\mu\mathrm{m}$)} & \textbf{Sensitivity (pm/K)} \\
+        \textbf{Coating family} & \textbf{Fibers / FBG} & \textbf{OD ($\mu\mathrm{m}$)} & \textbf{$S$ (pm/K)} \\
         \midrule
-        \textbf{Thick PEEK}              & \textbf{3 / 6} & \textbf{390--434} & \textcolor{duneOrange}{\textbf{18.2--20.6}} \\
-        Ormocer                          & 1 / 4          & 195               & 7.1--7.3 \\
-        Ormocer-T                        & 1 / 4          & 157               & 4.7--4.8 \\
-        Polyimide / thin-PEEK            & 2 / 3          & 154--155          & 3.1--3.6 \\
+        \textbf{Thick PEEK}     & \textbf{3 / 6} & \textbf{390--434} & \textcolor{duneOrange}{\textbf{18.2--20.6}} \\
+        Ormocer                 & 1 / 4          & 195               & 7.1--7.3 \\
+        Ormocer-T               & 1 / 4          & 157               & 4.7--4.8 \\
+        Polyimide / thin-PEEK   & 2 / 3          & 154--155          & 3.1--3.6 \\
         \bottomrule
       \end{tabular*}
     \end{minipage}%
   };
 
-  % Right Panel: Pressurized LN2 Setup (exp_setup.png + setup.jpeg side-by-side)
-  \fill[iceTint, rounded corners=3.5mm] (486,206) rectangle (813,422);
-  \fill[duneSky] (486,206) rectangle (490.5,422);
-  \node[anchor=north west, inner sep=0pt, text=duneNavy] at (502,216) {%
-    \fontsize{21}{24}\selectfont\bfseries Pressurized $\mathrm{LN}_2$ Setup (77--93~K)%
+  % --- RIGHT PANEL: Pressurized LN2 Setup (exp_setup.png + setup.jpeg) ---
+  \fill[iceTint, rounded corners=3.5mm] (474,198) rectangle (813,446);
+  \fill[duneSky] (474,198) rectangle (478,446);
+  \node[anchor=north, inner sep=0pt, text=duneNavy] at (645.5,210) {%
+    \fontsize{23}{26}\selectfont\bfseries Pressurized $\mathrm{LN}_2$ Setup (77--93~K)%
   };
-  % Schematic (left) in crisp white frame
-  \fill[white, rounded corners=2.5mm] (502,233) rectangle (662,399);
-  \draw[ruleLight, line width=0.4mm, rounded corners=2.5mm] (502,233) rectangle (662,399);
-  \node[anchor=center, inner sep=0pt] at (582,316) {%
-    \includegraphics[width=152mm,height=158mm,keepaspectratio]{figures/exp_setup.png}%
+  % Schematic frame (left)
+  \fill[white, rounded corners=2.5mm] (492,230) rectangle (656,418);
+  \draw[ruleLight, line width=0.45mm, rounded corners=2.5mm] (492,230) rectangle (656,418);
+  \node[anchor=center, inner sep=0pt] at (574,324) {%
+    \includegraphics[width=156mm,height=178mm,keepaspectratio]{figures/exp_setup.png}%
   };
-  % Real cryostat photo (right) in crisp white frame
-  \fill[white, rounded corners=2.5mm] (672,233) rectangle (801,399);
-  \draw[ruleLight, line width=0.4mm, rounded corners=2.5mm] (672,233) rectangle (801,399);
-  \node[anchor=center, inner sep=0pt] at (736.5,316) {%
-    \includegraphics[width=121mm,height=158mm,keepaspectratio]{figures/setup.jpeg}%
+  % Real cryostat photo frame (right)
+  \fill[white, rounded corners=2.5mm] (666,230) rectangle (799,418);
+  \draw[ruleLight, line width=0.45mm, rounded corners=2.5mm] (666,230) rectangle (799,418);
+  \node[anchor=center, inner sep=0pt] at (732.5,324) {%
+    \includegraphics[width=125mm,height=178mm,keepaspectratio]{figures/setup.jpeg}%
   };
-  \node[anchor=south, inner sep=0pt, text=inkMuted] at (651.5,414) {%
-    \fontsize{14.5}{17}\selectfont\itshape Left: instrumentation schematic \enspace$\cdot$\enspace Right: frosted $\mathrm{LN}_2$ cryostat at IFIC%
+  \node[anchor=south, inner sep=0pt, text=inkMuted] at (645.5,436) {%
+    \fontsize{15.5}{18}\selectfont\itshape Left: instrumentation schematic \enspace$\cdot$\enspace Right: frosted $\mathrm{LN}_2$ cryostat at IFIC%
   };
 
   % ==========================================================================
-  % BAND 2 (y = 440 .. 730 mm) — 42% / 58% Asymmetric Split
-  %   Left: 02 Calibration Method (open editorial column)
-  %   Right: 03 HERO Sensitivity Boost (warm tint + orange top bar + huge plot)
+  % BAND 2 (y = 464 .. 740 mm) — 43% / 57% Asymmetric Split
+  %   Left: 02 Calibration Method (open white editorial)
+  %   Right: 03 Sensitivity Boost (luminous warm tint + crisp top line)
   % ==========================================================================
-  \editorialhead{28}{458}{354}{duneSky}{02}{Calibration Method}
+  \editorialhead{28}{482}{362}{duneSky}{02}{Calibration Method}
 
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,471) {%
-    \begin{minipage}{326mm}
-      \fontsize{18.5}{23.5}\selectfont
-      Pressure-regulated $\mathrm{LN}_2$ saturation plateaus (\textbf{P1--P7}) yield linear $\bar{\lambda}_B$ vs.\ $\bar{T}_{\mathrm{RTD}}$ fits with \textbf{$R^2 > 0.999$} for all stabilized sensors.
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,496) {%
+    \begin{minipage}{334mm}
+      \fontsize{20.5}{25.5}\selectfont
+      Pressure-regulated $\mathrm{LN}_2$ plateaus (\textbf{P1--P7}) yield linear $\bar{\lambda}_B$ vs.\ $\bar{T}_{\mathrm{RTD}}$ fits (\textbf{$R^2 > 0.999$}).
     \end{minipage}%
   };
-  \node[anchor=center, inner sep=0pt] at (191,608) {%
-    \includegraphics[width=324mm,height=226mm,keepaspectratio]{figures/fig0_calibration_workflow.pdf}%
+  \node[anchor=center, inner sep=0pt] at (195,624) {%
+    \includegraphics[width=332mm,height=202mm,keepaspectratio]{figures/fig0_calibration_workflow.pdf}%
   };
-  \node[anchor=south, inner sep=0pt, text=inkMuted] at (191,728) {%
-    \fontsize{14.5}{17}\selectfont\itshape PEEK-4 S1 run: plateaus P1--P7 (top) and linear fit (bottom).%
-  };
-
-  % Right HERO Panel: Thick PEEK Sensitivity Boost
-  \fill[warmTint, rounded corners=3.5mm] (374,440) rectangle (813,730);
-  \fill[duneOrange] (374,440) rectangle (813,445);
-  \node[anchor=base west, inner sep=0pt, text=duneOrange] at (392,466) {%
-    \fontsize{32}{32}\selectfont\bfseries 03%
-  };
-  \node[anchor=base west, inner sep=0pt, text=duneNavy] at (410,466) {%
-    \fontsize{25}{26}\selectfont\bfseries Thick PEEK Boosts Sensitivity \textgreater\,13$\times$%
-  };
-  % Inline orange pill badge on the right
-  \fill[duneOrange, rounded corners=3mm] (722,451) rectangle (797,469);
-  \node[anchor=center, inner sep=0pt, text=white] at (759.5,460) {%
-    \fontsize{16.5}{18}\selectfont\bfseries 20.6~pm/K%
+  \node[anchor=south, inner sep=0pt, text=inkMuted] at (195,738) {%
+    \fontsize{16}{18.5}\selectfont\itshape PEEK-4 S1 run: plateaus P1--P7 (top) and linear fit (bottom).%
   };
 
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (392,477) {%
-    \begin{minipage}{404mm}
-      \fontsize{18.5}{23.5}\selectfont
-      Sensitivity scales monotonically with coating-to-silica area ratio $\beta = (D^2-d^2)/d^2$: thick PEEK (390--434~$\mu\mathrm{m}$) reaches \textbf{18.2--20.6~pm/K} vs.\ 3.1--7.3~pm/K for thinner coatings.
+  % Right Panel: Sensitivity Enhancement
+  \fill[warmTint, rounded corners=3.5mm] (382,464) rectangle (813,740);
+  \fill[duneOrange] (382,464) rectangle (813,468.5);
+  \node[anchor=base west, inner sep=0pt, text=duneOrange] at (400,491) {%
+    \fontsize{36}{36}\selectfont\bfseries 03%
+  };
+  \node[anchor=base west, inner sep=0pt, text=duneNavy] at (419,491) {%
+    \fontsize{27}{28}\selectfont\bfseries Thick PEEK Boosts Sensitivity%
+  };
+  % Compact, tasteful orange outline pill (no heavy solid slab)
+  \fill[white, rounded corners=3mm] (716,476) rectangle (796,494);
+  \draw[duneOrange, line width=0.6mm, rounded corners=3mm] (716,476) rectangle (796,494);
+  \node[anchor=center, inner sep=0pt, text=duneOrange] at (756,485) {%
+    \fontsize{16.5}{18}\selectfont\bfseries \textgreater\,13$\times$ silica%
+  };
+
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (400,502) {%
+    \begin{minipage}{396mm}
+      \fontsize{20.5}{25.5}\selectfont
+      Sensitivity rises with coating area ratio $\beta = (D^2-d^2)/d^2$: thick PEEK reaches \textbf{18.2--20.6~pm/K} vs.\ 3.1--7.3~pm/K for thin coatings.
     \end{minipage}%
   };
-  \node[anchor=center, inner sep=0pt] at (593.5,606) {%
-    \includegraphics[width=418mm,height=208mm,keepaspectratio]{figures/fig_sensitivity_vs_area_ratio.pdf}%
+  \node[anchor=center, inner sep=0pt] at (597.5,624) {%
+    \includegraphics[width=412mm,height=196mm,keepaspectratio]{figures/fig_sensitivity_vs_area_ratio.pdf}%
   };
-  \node[anchor=south, inner sep=0pt, text=inkMuted] at (593.5,723) {%
-    \fontsize{14.5}{17}\selectfont\itshape Thermal sensitivity $S$ vs.\ area ratio $\beta$ across all 7 fibers and bare silica reference.%
+  \node[anchor=south, inner sep=0pt, text=inkMuted] at (597.5,733) {%
+    \fontsize{16}{18.5}\selectfont\itshape Thermal sensitivity $S$ vs.\ area ratio $\beta$ for all 7 fibers and bare silica.%
   };
 
   % ==========================================================================
-  % BAND 3 (y = 748 .. 978 mm) — 48% / 52% Asymmetric Split
-  %   Left: 04 Signal Filtering & 1.4 mK Noise Floor (open editorial)
-  %   Right: 05 HERO DUNE < 5 mK Target Proof (ice tint + navy top bar)
+  % BAND 3 (y = 758 .. 980 mm) — 48% / 52% Asymmetric Split
+  %   Left: 04 Filtering & 1.4 mK Floor (open white editorial)
+  %   Right: 05 Meeting DUNE's < 5 mK Spec (luminous ice tint)
   % ==========================================================================
-  \editorialhead{28}{766}{396}{duneSky}{04}{Filtering \& 1.4~mK Floor}
+  \editorialhead{28}{776}{396}{duneSky}{04}{Filtering \& 1.4~mK Floor}
 
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,779) {%
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (28,790) {%
     \begin{minipage}{368mm}
-      \fontsize{18.5}{23.5}\selectfont
-      Polarization averaging removes birefringence; a 1~s filter cuts raw 125~Hz noise from \textbf{10.8~mK} to \textbf{1.8~mK} (\textbf{1.4~mK} intrinsic resolution).
+      \fontsize{20.5}{25.5}\selectfont
+      Polarization averaging removes birefringence; a 1~s filter cuts 125~Hz noise from \textbf{10.8} to \textbf{1.8~mK} (\textbf{1.4~mK} floor).
     \end{minipage}%
   };
-  \node[anchor=center, inner sep=0pt] at (212,882) {%
-    \includegraphics[width=366mm,height=176mm,keepaspectratio]{figures/fig_noise_reduction_benchmark.pdf}%
+  \node[anchor=center, inner sep=0pt] at (212,892) {%
+    \includegraphics[width=364mm,height=154mm,keepaspectratio]{figures/fig_noise_reduction_benchmark.pdf}%
   };
-  \node[anchor=south, inner sep=0pt, text=inkMuted] at (212,976) {%
-    \fontsize{14.5}{17}\selectfont\itshape Benchmark plateau (83.5~K): raw 125~Hz vs.\ 1~s filtered FBG and RTD.%
+  \node[anchor=south, inner sep=0pt, text=inkMuted] at (212,978) {%
+    \fontsize{16}{18.5}\selectfont\itshape Benchmark plateau (83.5~K): raw 125~Hz vs.\ 1~s filtered FBG and RTD.%
   };
 
   % Right Proof Panel: Meeting DUNE < 5 mK Target
-  \fill[iceTint, rounded corners=3.5mm] (416,748) rectangle (813,978);
-  \fill[duneNavy] (416,748) rectangle (813,753);
-  \node[anchor=base west, inner sep=0pt, text=duneBlue] at (434,774) {%
-    \fontsize{32}{32}\selectfont\bfseries 05%
+  \fill[iceTint, rounded corners=3.5mm] (416,758) rectangle (813,980);
+  \fill[duneBlue] (416,758) rectangle (813,762.5);
+  \node[anchor=base west, inner sep=0pt, text=duneBlue] at (434,785) {%
+    \fontsize{36}{36}\selectfont\bfseries 05%
   };
-  \node[anchor=base west, inner sep=0pt, text=duneNavy] at (452,774) {%
-    \fontsize{25}{26}\selectfont\bfseries Meeting DUNE's \textless\,5~mK Target%
+  \node[anchor=base west, inner sep=0pt, text=duneNavy] at (453,785) {%
+    \fontsize{27}{28}\selectfont\bfseries Meeting DUNE's \textless\,5~mK Spec%
   };
-  \node[anchor=north west, inner sep=0pt, text=inkDark] at (434,785) {%
+  \node[anchor=north west, inner sep=0pt, text=inkDark] at (434,796) {%
     \begin{minipage}{362mm}
-      \fontsize{18.5}{23.5}\selectfont
-      Thick PEEK-4 tracks reference RTDs within \textbf{3.1~mK RMS} (exc.\ 3 outliers; 4.5~mK overall), well below the \textbf{5~mK} DUNE FD-VD specification.
+      \fontsize{20.5}{25.5}\selectfont
+      Thick PEEK-4 tracks RTDs within \textbf{3.1~mK RMS} (exc.\ 3 outliers; 4.5~mK all), meeting DUNE FD-VD's \textbf{\textless\,5~mK} target.
     \end{minipage}%
   };
-  \node[anchor=center, inner sep=0pt] at (614.5,881) {%
-    \includegraphics[width=376mm,height=158mm,keepaspectratio]{figures/peek4_vs_peek3_rms_histogram_overlaid.pdf}%
+  \node[anchor=center, inner sep=0pt] at (614.5,892) {%
+    \includegraphics[width=376mm,height=150mm,keepaspectratio]{figures/peek4_vs_peek3_rms_histogram_overlaid.pdf}%
   };
-  \node[anchor=south, inner sep=0pt, text=inkMuted] at (614.5,972) {%
-    \fontsize{14.5}{17}\selectfont\itshape Tracking residual RMS: thick PEEK-4 (390~$\mu\mathrm{m}$) vs.\ thin PEEK-3 (155~$\mu\mathrm{m}$).%
+  \node[anchor=south, inner sep=0pt, text=inkMuted] at (614.5,973) {%
+    \fontsize{16}{18.5}\selectfont\itshape Tracking residual RMS: thick PEEK-4 (390~$\mu\mathrm{m}$) vs.\ thin PEEK-3 (155~$\mu\mathrm{m}$).%
   };
 
   % ==========================================================================
-  % BAND 4 (y = 994 .. 1126 mm) — Panoramic Feature Strip (26% / 74%)
+  % BAND 4 (y = 996 .. 1122 mm) — Light & Airy Repeatability Strip (26% / 74%)
   % ==========================================================================
-  % Left bold navy vertical stat block
-  \fill[duneNavy, rounded corners=3.5mm] (28,994) rectangle (234,1126);
-  \fill[duneAmber] (28,994) rectangle (234,999);
-  \node[anchor=west, inner sep=0pt, text=white] at (42,1060) {%
-    \begin{minipage}{178mm}
-      {\color{duneSky}\fontsize{21}{23}\selectfont\bfseries 06 \enspace\color{white}Repeatability\par}
-      \vspace{5mm}
-      {\color{duneAmber}\fontsize{56}{58}\selectfont\bfseries \textless\,3\%\par}
-      \vspace{3.5mm}
-      {\color{ruleLight}\fontsize{16.5}{21}\selectfont
-        Cycle-to-cycle variation across 3 independent cooldown--warmup runs. No drift or delamination.\par}
+  % Left clean white editorial column with vertical orange accent bar (NO dark box!)
+  \fill[duneOrange, rounded corners=1mm] (28,1004) rectangle (33,1114);
+  \node[anchor=west, inner sep=0pt] at (44,1059) {%
+    \begin{minipage}{190mm}
+      {\color{duneOrange}\fontsize{32}{32}\selectfont\bfseries 06 \enspace\color{duneNavy}\fontsize{24}{26}\selectfont Repeatability\par}
+      \vspace{4.5mm}
+      {\color{duneOrange}\fontsize{40}{42}\selectfont\bfseries \textless\,3\%\par}
+      \vspace{3mm}
+      {\color{inkDark}\fontsize{19}{24}\selectfont
+        Cycle-to-cycle variation across 3 independent runs. Zero drift or delamination.\par}
     \end{minipage}%
   };
 
   % Right panoramic repeatability showcase
-  \fill[white, rounded corners=3.5mm] (248,994) rectangle (813,1126);
-  \draw[ruleLight, line width=0.5mm, rounded corners=3.5mm] (248,994) rectangle (813,1126);
-  \node[anchor=center, inner sep=0pt] at (530.5,1060) {%
-    \includegraphics[width=550mm,height=122mm,keepaspectratio]{figures/fig2_peek4_and_peek2_repeatability.pdf}%
+  \fill[white, rounded corners=3mm] (246,996) rectangle (813,1122);
+  \draw[ruleLight, line width=0.5mm, rounded corners=3mm] (246,996) rectangle (813,1122);
+  \node[anchor=center, inner sep=0pt] at (529.5,1059) {%
+    \includegraphics[width=552mm,height=118mm,keepaspectratio]{figures/fig2_peek4_and_peek2_repeatability.pdf}%
   };
 
   % ==========================================================================
-  % FOOTER BAR (y = 1140 .. 1176 mm)
+  % LUMINOUS EDITORIAL FOOTER (y = 1134 .. 1180 mm) — High-Contrast Light Bar
   % ==========================================================================
-  \fill[duneNavy, rounded corners=3mm] (28,1140) rectangle (813,1176);
-  \fill[duneOrange] (28,1140) rectangle (33.5,1176);
-  \node[anchor=west, inner sep=0pt, text=white] at (46,1158) {%
-    \begin{minipage}{560mm}
-      {\fontsize{18.5}{22}\selectfont\bfseries
+  \fill[footerBg, rounded corners=3mm] (28,1134) rectangle (813,1178);
+  % Sleek split top accent line
+  \fill[duneNavy]   (28,1134)  rectangle (615,1137.5);
+  \fill[duneOrange] (615,1134) rectangle (813,1137.5);
+
+  \node[anchor=west, inner sep=0pt] at (44,1157) {%
+    \begin{minipage}{568mm}
+      {\color{duneNavy}\fontsize{20.5}{24.5}\selectfont\bfseries
         Take-home:\enspace
-        \mdseries Thick PEEK-coated FBGs deliver HV-safe, repeatable (\textless\,3\%), \textbf{3.1~mK RMS} thermometry ready for DUNE FD-VD.\par}
-      \vspace{1.2mm}
-      {\color{ruleLight}\fontsize{14.5}{17}\selectfont
+        \mdseries Thick PEEK-coated FBGs provide HV-safe, repeatable (\textless\,3\%), \textbf{3.1~mK RMS} thermometry — ready for DUNE FD-VD (\textless\,5~mK).\par}
+      \vspace{1.5mm}
+      {\color{inkMuted}\fontsize{15.5}{18.5}\selectfont
         Ref.: V.~Garc\'ia et al., \textit{``Millikelvin-Precision Thermometry with Coated Fiber Bragg Gratings for Cryogenic Environments''}, submitted to NIM-A (2026).}
     \end{minipage}%
   };
-  \node[anchor=east, align=right, inner sep=0pt, text=ruleLight] at (798,1158) {%
-    {\color{white}\fontsize{16.5}{20}\selectfont\bfseries Contact}\\[0.8mm]
-    {\fontsize{15}{18}\selectfont victoriagarciapol@gmail.com $\cdot$ IFIC, Valencia}%
+  \node[anchor=east, align=right, inner sep=0pt] at (798,1157) {%
+    {\color{duneNavy}\fontsize{18}{21}\selectfont\bfseries victoriagarciapol@gmail.com}\\[1.2mm]
+    {\color{inkMuted}\fontsize{15.5}{18.5}\selectfont IFIC (CSIC--UV) $\cdot$ Valencia, Spain}%
   };
 
 \end{tikzpicture}

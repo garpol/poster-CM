@@ -181,20 +181,16 @@
       \end{tabular}
     \end{minipage}%
   };
-  % Pending Photo Placeholder (bottom-right of Card L1: x = 278 .. 392 mm, y = 426 .. 512 mm)
-  \fill[softBlue, rounded corners=3mm] (278,426) rectangle (392,512);
-  \draw[duneBlue, dashed, line width=0.6mm, rounded corners=3mm] (278,426) rectangle (392,512);
-  \node[align=center, inner sep=0pt] at (335,469) {%
-    \begin{minipage}{106mm}
-      \centering
-      {\color{duneBlue}\fontsize{16}{20}\selectfont\bfseries PENDING PHOTO\par}
-      \vspace{3.5mm}
-      {\color{textMuted}\fontsize{14}{17.5}\selectfont\itshape Pressurized $\mathrm{LN}_2$\\cryostat setup\par}
-      \vspace{3.5mm}
-      {\color{textMuted}\fontsize{11.5}{14}\selectfont (drop \texttt{figures/cryostat\_setup.jpg})\par}
-    \end{minipage}%
-    % Replace this node content with:
-    % \includegraphics[width=110mm,height=82mm,keepaspectratio]{figures/cryostat_setup.jpg}
+  % Cryostat Setup Photo (bottom-right of Card L1: x = 282 .. 392 mm, y = 418 .. 513 mm)
+  \fill[white, rounded corners=3mm] (282,418) rectangle (392,513);
+  \draw[cardBorder, line width=0.5mm, rounded corners=3mm] (282,418) rectangle (392,513);
+  \node[anchor=north, inner sep=0pt] at (337,422) {%
+    \includegraphics[width=104mm,height=78mm,keepaspectratio]{figures/setup.jpeg}%
+    % Alternative schematic diagram:
+    % \includegraphics[width=104mm,height=78mm,keepaspectratio]{figures/exp_setup.png}
+  };
+  \node[anchor=south, inner sep=0pt, text=textMuted] at (337,509) {%
+    \fontsize{13.5}{16}\selectfont\itshape Pressurized $\mathrm{LN}_2$ cryostat%
   };
 
   % --- CARD L2: Calibration Method (y = 540 .. 855 mm) ---
